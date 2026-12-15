@@ -1,0 +1,138 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2025  Altera Corporation. All rights reserved.
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, the Altera Quartus Prime License Agreement,
+# the Altera IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Altera and sold by Altera or its authorized distributors.  Please
+# refer to the Altera Software License Subscription Agreements 
+# on the Quartus Prime software download page.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+# Date created = 10:52:54  December 15, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		step_max10_cpu_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Intel recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus Prime software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M08SCM153I7G
+set_global_assignment -name TOP_LEVEL_ENTITY board_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1STD.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "10:52:54  DECEMBER 15, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
+set_global_assignment -name VERILOG_FILE rtl/alu.v
+set_global_assignment -name VERILOG_FILE rtl/alucontrol.v
+set_global_assignment -name VERILOG_FILE rtl/board_top.v
+set_global_assignment -name VERILOG_FILE rtl/control.v
+set_global_assignment -name VERILOG_FILE rtl/cpu_top.v
+set_global_assignment -name VERILOG_FILE rtl/datapath.v
+set_global_assignment -name VERILOG_FILE rtl/dmem.v
+set_global_assignment -name VERILOG_FILE rtl/imem.v
+set_global_assignment -name VERILOG_FILE rtl/key_debounce.v
+set_global_assignment -name VERILOG_FILE rtl/pc.v
+set_global_assignment -name VERILOG_FILE rtl/regfile.v
+set_global_assignment -name VERILOG_FILE rtl/seg7_decoder.v
+set_global_assignment -name VERILOG_FILE rtl/signext.v
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name SDC_FILE step_max10_cpu.sdc
+set_location_assignment PIN_J5 -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_location_assignment PIN_J9 -to key[0]
+set_location_assignment PIN_K14 -to key[1]
+set_location_assignment PIN_J11 -to key[2]
+set_location_assignment PIN_J14 -to key[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to key[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to key[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key[2]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to key[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key[3]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to key[3]
+set_location_assignment PIN_J12 -to sw[0]
+set_location_assignment PIN_H11 -to sw[1]
+set_location_assignment PIN_H12 -to sw[2]
+set_location_assignment PIN_H13 -to sw[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw[3]
+set_location_assignment PIN_N15 -to led[0]
+set_location_assignment PIN_N14 -to led[1]
+set_location_assignment PIN_M14 -to led[2]
+set_location_assignment PIN_M12 -to led[3]
+set_location_assignment PIN_L15 -to led[4]
+set_location_assignment PIN_K12 -to led[5]
+set_location_assignment PIN_L11 -to led[6]
+set_location_assignment PIN_K11 -to led[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[7]
+set_location_assignment PIN_E1 -to seg1[0]
+set_location_assignment PIN_D2 -to seg1[1]
+set_location_assignment PIN_K2 -to seg1[2]
+set_location_assignment PIN_J2 -to seg1[3]
+set_location_assignment PIN_G2 -to seg1[4]
+set_location_assignment PIN_F5 -to seg1[5]
+set_location_assignment PIN_G5 -to seg1[6]
+set_location_assignment PIN_L1 -to seg1[7]
+set_location_assignment PIN_A3 -to seg2[0]
+set_location_assignment PIN_A2 -to seg2[1]
+set_location_assignment PIN_P2 -to seg2[2]
+set_location_assignment PIN_P1 -to seg2[3]
+set_location_assignment PIN_N1 -to seg2[4]
+set_location_assignment PIN_C1 -to seg2[5]
+set_location_assignment PIN_C2 -to seg2[6]
+set_location_assignment PIN_R2 -to seg2[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg1[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg1[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg1[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg1[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg1[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg1[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg1[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg1[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg2[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg2[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg2[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg2[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg2[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg2[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg2[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg2[7]
+set_location_assignment PIN_E2 -to dig1
+set_location_assignment PIN_B1 -to dig2
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to dig1
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to dig2
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"

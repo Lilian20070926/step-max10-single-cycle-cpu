@@ -1,0 +1,18 @@
+Fitter Status : Successful - Tue Dec 15 10:53:28 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : step_max10_cpu
+Top-level Entity Name : board_top
+Family : MAX 10
+Device : 10M08SCM153I7G
+Timing Models : Final
+Total logic elements : 3,624 / 8,064 ( 45 % )
+    Total combinational functions : 2,426 / 8,064 ( 30 % )
+    Dedicated logic registers : 2,683 / 8,064 ( 33 % )
+Total registers : 2683
+Total pins : 35 / 112 ( 31 % )
+Total virtual pins : 0
+Total memory bits : 0 / 387,072 ( 0 % )
+Embedded Multiplier 9-bit elements : 0 / 48 ( 0 % )
+Total PLLs : 0 / 1 ( 0 % )
+UFM blocks : 0 / 1 ( 0 % )
+ADC blocks : 0

@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Tue Dec 15 10:53:14 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : step_max10_cpu
+Top-level Entity Name : board_top
+Family : MAX 10
+Total logic elements : 4,964
+    Total combinational functions : 2,424
+    Dedicated logic registers : 2,683
+Total registers : 2683
+Total pins : 35
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0

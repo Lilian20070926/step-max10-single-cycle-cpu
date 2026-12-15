@@ -1,0 +1,921 @@
+Analysis & Synthesis report for step_max10_cpu
+Tue Dec 15 10:53:14 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. General Register Statistics
+ 10. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 11. Parameter Settings for User Entity Instance: key_debounce:u_key_debounce
+ 12. Port Connectivity Checks: "cpu_top:u_cpu"
+ 13. Port Connectivity Checks: "key_debounce:u_key_debounce"
+ 14. Post-Synthesis Netlist Statistics for Top Partition
+ 15. Elapsed Time Per Partition
+ 16. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Tue Dec 15 10:53:14 2026           ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                      ; step_max10_cpu                                  ;
+; Top-level Entity Name              ; board_top                                       ;
+; Family                             ; MAX 10                                          ;
+; Total logic elements               ; 4,964                                           ;
+;     Total combinational functions  ; 2,424                                           ;
+;     Dedicated logic registers      ; 2,683                                           ;
+; Total registers                    ; 2683                                            ;
+; Total pins                         ; 35                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
+; UFM blocks                         ; 0                                               ;
+; ADC blocks                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M08SCM153I7G     ;                    ;
+; Top-level entity name                                            ; board_top          ; step_max10_cpu     ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation              ; 4                  ;                    ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                 ;
++----------------------------------+-----------------+------------------------+----------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                                                                   ; Library ;
++----------------------------------+-----------------+------------------------+----------------------------------------------------------------------------------------------------------------+---------+
+; rtl/alu.v                        ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/alu.v          ;         ;
+; rtl/alucontrol.v                 ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/alucontrol.v   ;         ;
+; rtl/board_top.v                  ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v    ;         ;
+; rtl/control.v                    ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/control.v      ;         ;
+; rtl/cpu_top.v                    ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/cpu_top.v      ;         ;
+; rtl/datapath.v                   ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v     ;         ;
+; rtl/dmem.v                       ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/dmem.v         ;         ;
+; rtl/imem.v                       ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/imem.v         ;         ;
+; rtl/key_debounce.v               ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/key_debounce.v ;         ;
+; rtl/pc.v                         ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/pc.v           ;         ;
+; rtl/regfile.v                    ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/regfile.v      ;         ;
+; rtl/seg7_decoder.v               ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/seg7_decoder.v ;         ;
+; rtl/signext.v                    ; yes             ; User Verilog HDL File  ; C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/signext.v      ;         ;
++----------------------------------+-----------------+------------------------+----------------------------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimated Total logic elements              ; 4,964     ;
+;                                             ;           ;
+; Total combinational functions               ; 2424      ;
+; Logic element usage by number of LUT inputs ;           ;
+;     -- 4 input functions                    ; 2091      ;
+;     -- 3 input functions                    ; 194       ;
+;     -- <=2 input functions                  ; 139       ;
+;                                             ;           ;
+; Logic elements by mode                      ;           ;
+;     -- normal mode                          ; 2294      ;
+;     -- arithmetic mode                      ; 130       ;
+;                                             ;           ;
+; Total registers                             ; 2683      ;
+;     -- Dedicated logic registers            ; 2683      ;
+;     -- I/O registers                        ; 0         ;
+;                                             ;           ;
+; I/O pins                                    ; 35        ;
+;                                             ;           ;
+; Embedded Multiplier 9-bit elements          ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 2683      ;
+; Total fan-out                               ; 17382     ;
+; Average fan-out                             ; 3.36      ;
++---------------------------------------------+-----------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                          ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+----------------------------------------------------------------------+--------------+--------------+
+; Compilation Hierarchy Node         ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                  ; Entity Name  ; Library Name ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+----------------------------------------------------------------------+--------------+--------------+
+; |board_top                         ; 2424 (5)            ; 2683 (15)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 35   ; 0            ; 0          ; |board_top                                                           ; board_top    ; work         ;
+;    |cpu_top:u_cpu|                 ; 2318 (0)            ; 2599 (0)                  ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu                                             ; cpu_top      ; work         ;
+;       |control:u_control|          ; 14 (14)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu|control:u_control                           ; control      ; work         ;
+;       |datapath:u_datapath|        ; 2304 (97)           ; 2599 (0)                  ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu|datapath:u_datapath                         ; datapath     ; work         ;
+;          |alu:u_alu|               ; 200 (200)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu|datapath:u_datapath|alu:u_alu               ; alu          ; work         ;
+;          |alucontrol:u_alucontrol| ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu|datapath:u_datapath|alucontrol:u_alucontrol ; alucontrol   ; work         ;
+;          |dmem:u_dmem|             ; 1431 (1431)         ; 2048 (2048)               ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu|datapath:u_datapath|dmem:u_dmem             ; dmem         ; work         ;
+;          |imem:u_imem|             ; 33 (33)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu|datapath:u_datapath|imem:u_imem             ; imem         ; work         ;
+;          |pc:u_pc|                 ; 7 (7)               ; 6 (6)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu|datapath:u_datapath|pc:u_pc                 ; pc           ; work         ;
+;          |regfile:u_regfile|       ; 529 (529)           ; 545 (545)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile       ; regfile      ; work         ;
+;    |key_debounce:u_key_debounce|   ; 87 (87)             ; 69 (69)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|key_debounce:u_key_debounce                               ; key_debounce ; work         ;
+;    |seg7_decoder:u_seg_hi|         ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|seg7_decoder:u_seg_hi                                     ; seg7_decoder ; work         ;
+;    |seg7_decoder:u_seg_lo|         ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |board_top|seg7_decoder:u_seg_lo                                     ; seg7_decoder ; work         ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+----------------------------------------------------------------------+--------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                        ;
++------------------------------------------------------------------+----------------------------------------+
+; Register name                                                    ; Reason for Removal                     ;
++------------------------------------------------------------------+----------------------------------------+
+; cpu_top:u_cpu|datapath:u_datapath|pc:u_pc|pc[0,1]                ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][0]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][0]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][0]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][0]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][0]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][0]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][0]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][0]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][1]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][1]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][1]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][1]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][1]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][1]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][1]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][1]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][2]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][2]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][2]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][2]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][2]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][2]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][2]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][2]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][3]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][3]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][3]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][3]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][3]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][3]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][3]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][3]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][4]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][4]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][4]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][4]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][4]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][4]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][4]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][4]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][5]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][5]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][5]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][5]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][5]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][5]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][5]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][5]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][6]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][6]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][6]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][6]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][6]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][6]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][6]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][6]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][7]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][7]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][7]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][7]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][7]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][7]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][7]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][7]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][8]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][8]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][8]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][8]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][8]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][9]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][9]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][9]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][9]   ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][9]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][10]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][10]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][10]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][10]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][10] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][11]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][11]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][11]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][11]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][11] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][12]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][12]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][12]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][12]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][12] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][13]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][13]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][13]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][13]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][13] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][14]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][14]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][14]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][14]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][14] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][15]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][15]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][15]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][15]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][15] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][16]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][16]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][16]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][16]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][16] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][17]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][17]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][17]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][17]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][17] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][18]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][18]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][18]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][18]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][18] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][19]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][19]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][19]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][19]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][19] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][20]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][20]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][20]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][20]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][20] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][21]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][21]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][21]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][21]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][21] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][22]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][22]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][22]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][22]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][22] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][23]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][23]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][23]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][23]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][23] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][24]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][24]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][24]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][24]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][24] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][25]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][25]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][25]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][25]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][25] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][26]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][26]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][26]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][26]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][26] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][27]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][27]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][27]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][27]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][27] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][28]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][28]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][28]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][28]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][28] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][29]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][29]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][29]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][29]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][29] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][30]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][30]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][30]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][30]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][30] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[4][31]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[5][31]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[6][31]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[7][31]  ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[12][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[13][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[14][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[15][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[20][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[21][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[22][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[23][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[28][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[29][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[30][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[31][31] ; Lost fanout                            ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][1]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][2]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][3]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][4]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][5]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][6]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][7]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][8]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][9]   ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][10]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][11]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][12]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][13]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][14]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][15]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][16]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][17]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][18]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][19]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][20]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][21]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][22]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][23]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][24]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][25]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][26]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][27]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][28]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][29]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][30]  ; Stuck at GND due to stuck port data_in ;
+; cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|regs[0][31]  ; Stuck at GND due to stuck port data_in ;
+; Total Number of Removed Registers = 481                          ;                                        ;
++------------------------------------------------------------------+----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 2683  ;
+; Number of registers using Synchronous Clear  ; 66    ;
+; Number of registers using Synchronous Load   ; 6     ;
+; Number of registers using Asynchronous Clear ; 71    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 2598  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |board_top|key_debounce:u_key_debounce|cnt[0][6]                          ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |board_top|key_debounce:u_key_debounce|cnt[1][6]                          ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |board_top|key_debounce:u_key_debounce|cnt[3][0]                          ;
+; 4:1                ; 30 bits   ; 60 LEs        ; 60 LEs               ; 0 LEs                  ; Yes        ; |board_top|cpu_top:u_cpu|datapath:u_datapath|pc:u_pc|pc[21]               ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |board_top|cpu_top:u_cpu|datapath:u_datapath|alucontrol:u_alucontrol|Mux0 ;
+; 8:1                ; 31 bits   ; 155 LEs       ; 93 LEs               ; 62 LEs                 ; No         ; |board_top|cpu_top:u_cpu|datapath:u_datapath|alu:u_alu|Mux20              ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |board_top|cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|rd1[4]     ;
+; 16:1               ; 8 bits    ; 80 LEs        ; 80 LEs               ; 0 LEs                  ; No         ; |board_top|cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|Mux88      ;
+; 17:1               ; 32 bits   ; 352 LEs       ; 352 LEs              ; 0 LEs                  ; No         ; |board_top|cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile|rd2[0]     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:u_key_debounce ;
++----------------+----------+----------------------------------------------+
+; Parameter Name ; Value    ; Type                                         ;
++----------------+----------+----------------------------------------------+
+; CLK_FREQ       ; 12000000 ; Signed Integer                               ;
+; DEBOUNCE_MS    ; 10       ; Signed Integer                               ;
+; KEY_ACTIVE     ; 0        ; Unsigned Binary                              ;
++----------------+----------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cpu_top:u_cpu"                                                                                      ;
++----------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                 ; Type   ; Severity ; Details                                                                             ;
++----------------------+--------+----------+-------------------------------------------------------------------------------------+
+; dbg_pc[31..8]        ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; dbg_instr            ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; dbg_reg_value[31..8] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; dbg_alu_result       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; dbg_dmem_rdata       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; dbg_memwrite         ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "key_debounce:u_key_debounce"                                                              ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; key_out[2] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 35                          ;
+; cycloneiii_ff         ; 2683                        ;
+;     CLR               ; 11                          ;
+;     CLR SCLR          ; 60                          ;
+;     ENA               ; 2592                        ;
+;     ENA SCLR SLD      ; 6                           ;
+;     plain             ; 14                          ;
+; cycloneiii_lcell_comb ; 2437                        ;
+;     arith             ; 130                         ;
+;         2 data inputs ; 63                          ;
+;         3 data inputs ; 67                          ;
+;     normal            ; 2307                        ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 21                          ;
+;         2 data inputs ; 67                          ;
+;         3 data inputs ; 127                         ;
+;         4 data inputs ; 2091                        ;
+;                       ;                             ;
+; Max LUT depth         ; 18.30                       ;
+; Average LUT depth     ; 10.40                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:06     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Tue Dec 15 10:52:55 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off step_max10_cpu -c step_max10_cpu
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/alu.v
+    Info (12023): Found entity 1: alu File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/alu.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/alucontrol.v
+    Info (12023): Found entity 1: alucontrol File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/alucontrol.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/board_top.v
+    Info (12023): Found entity 1: board_top File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/control.v
+    Info (12023): Found entity 1: control File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/control.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/cpu_top.v
+    Info (12023): Found entity 1: cpu_top File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/cpu_top.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/datapath.v
+    Info (12023): Found entity 1: datapath File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v Line: 12
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/dmem.v
+    Info (12023): Found entity 1: dmem File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/dmem.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/imem.v
+    Info (12023): Found entity 1: imem File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/imem.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/key_debounce.v
+    Info (12023): Found entity 1: key_debounce File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/key_debounce.v Line: 31
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/pc.v
+    Info (12023): Found entity 1: pc File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/pc.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/regfile.v
+    Info (12023): Found entity 1: regfile File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/regfile.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/seg7_decoder.v
+    Info (12023): Found entity 1: seg7_decoder File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/seg7_decoder.v Line: 38
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/signext.v
+    Info (12023): Found entity 1: signext File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/signext.v Line: 6
+Info (12127): Elaborating entity "board_top" for the top level hierarchy
+Info (12128): Elaborating entity "key_debounce" for hierarchy "key_debounce:u_key_debounce" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 37
+Info (12128): Elaborating entity "cpu_top" for hierarchy "cpu_top:u_cpu" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 81
+Info (12128): Elaborating entity "datapath" for hierarchy "cpu_top:u_cpu|datapath:u_datapath" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/cpu_top.v Line: 57
+Info (12128): Elaborating entity "pc" for hierarchy "cpu_top:u_cpu|datapath:u_datapath|pc:u_pc" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v Line: 87
+Info (12128): Elaborating entity "imem" for hierarchy "cpu_top:u_cpu|datapath:u_datapath|imem:u_imem" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v Line: 92
+Warning (10030): Net "mem.data_a" at imem.v(10) has no driver or initial value, using a default initial value '0' File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/imem.v Line: 10
+Warning (10030): Net "mem.waddr_a" at imem.v(10) has no driver or initial value, using a default initial value '0' File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/imem.v Line: 10
+Warning (10030): Net "mem.we_a" at imem.v(10) has no driver or initial value, using a default initial value '0' File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/imem.v Line: 10
+Info (12128): Elaborating entity "regfile" for hierarchy "cpu_top:u_cpu|datapath:u_datapath|regfile:u_regfile" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v Line: 106
+Info (12128): Elaborating entity "signext" for hierarchy "cpu_top:u_cpu|datapath:u_datapath|signext:u_signext" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v Line: 111
+Info (12128): Elaborating entity "alu" for hierarchy "cpu_top:u_cpu|datapath:u_datapath|alu:u_alu" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v Line: 119
+Info (12128): Elaborating entity "alucontrol" for hierarchy "cpu_top:u_cpu|datapath:u_datapath|alucontrol:u_alucontrol" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v Line: 125
+Info (12128): Elaborating entity "dmem" for hierarchy "cpu_top:u_cpu|datapath:u_datapath|dmem:u_dmem" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/datapath.v Line: 135
+Info (12128): Elaborating entity "control" for hierarchy "cpu_top:u_cpu|control:u_control" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/cpu_top.v Line: 69
+Info (12128): Elaborating entity "seg7_decoder" for hierarchy "seg7_decoder:u_seg_hi" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 91
+Info (276014): Found 2 instances of uninferred RAM logic
+    Info (276013): RAM logic "cpu_top:u_cpu|datapath:u_datapath|imem:u_imem|mem" is uninferred because MIF is not supported for the selected family File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/imem.v Line: 10
+    Info (276013): RAM logic "cpu_top:u_cpu|datapath:u_datapath|dmem:u_dmem|mem" is uninferred because MIF is not supported for the selected family File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/dmem.v Line: 15
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "led[0]" is stuck at GND File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 15
+    Warning (13410): Pin "led[1]" is stuck at GND File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 15
+    Warning (13410): Pin "seg1[7]" is stuck at GND File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 16
+    Warning (13410): Pin "seg2[7]" is stuck at GND File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 17
+    Warning (13410): Pin "dig1" is stuck at GND File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 18
+    Warning (13410): Pin "dig2" is stuck at GND File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 20
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 448 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 1 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "key[2]" File: C:/Users/xiefengyu/Documents/deepseek-harness/default-workspace/step-max10-single-cycle-cpu/rtl/board_top.v Line: 13
+Info (21057): Implemented 5063 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 9 input pins
+    Info (21059): Implemented 26 output pins
+    Info (21061): Implemented 5028 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 12 warnings
+    Info: Peak virtual memory: 4826 megabytes
+    Info: Processing ended: Tue Dec 15 10:53:14 2026
+    Info: Elapsed time: 00:00:19
+    Info: Total CPU time (on all processors): 00:00:27
+
+
