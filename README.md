@@ -5,7 +5,7 @@
 原仓库是一个 8 条指令的 MIPS 风格单周期 CPU，**原本只用于仿真**：`cpu_top` 只有 `clk/rst`，imem/dmem 由 testbench 用 `$readmemh` 装载，没有板上 I/O。本工程在保留原 CPU 结构和指令行为的前提下，补了上板需要的存储初始化、单步时钟使能、按键/拨码/数码管/LED 顶层。
 
 > 说明：但实际 `main` 分支 RTL 已经写完。本工程按实际代码评估和修改，没有依赖 README 的描述。
-![Uploading 4e40990f7272a8fc69fb259bd0835a63.png…]()
+<img width="1900" height="2532" alt="4E40990F7272A8FC69FB259BD0835A63" src="https://github.com/user-attachments/assets/2669c27e-36c4-43d6-bb6c-d73e7f2b6ca4" />
 
 ---
 
